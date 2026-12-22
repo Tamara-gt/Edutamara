@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eaf3ef">
+<title>Imparo le scienze – La cellula</title>
+<style>
+:root{--ink:#193f3c;--muted:#526a65;--accent:#176c60;--accent2:#dceee7;--bg:#edf4f2;--line:#c5dcd5;--paper:#fff;--gold:#ab6b05}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Tahoma,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #254dba;outline-offset:3px}
+#app{max-width:960px;margin:0 auto;padding:18px 20px 36px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 15px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.brand{font-size:15px;font-weight:bold;letter-spacing:-.3px;white-space:nowrap;color:#566c63}.brand span{color:#176c60}
+header strong{font-size:clamp(17px,3vw,23px)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,5vw,39px);line-height:1.16;letter-spacing:-.5px}h2{font-size:clamp(23px,4vw,30px);line-height:1.25}h3{font-size:20px;line-height:1.35}
+p{margin-top:10px}
+.sheet{padding:clamp(17px,3vw,30px);background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 24px #234d3910;margin-top:16px}
+.hero{display:grid;grid-template-columns:1fr 180px;gap:16px;align-items:center}
+.hero p{color:var(--muted)}
+.hero-art{width:100%;max-width:180px;display:block}
+.nav-title{margin:26px 0 12px}
+.menu{display:grid;gap:11px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{display:flex;align-items:center;text-align:left;gap:13px;border:1.5px solid var(--line);background:white;padding:16px;min-height:100px;border-radius:15px;width:100%}
+.tile:hover{border-color:var(--accent);background:#f9fdfb}
+.tile .symbol{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent2);color:var(--accent);font-weight:bold;font-size:23px}
+.tile b{display:block;font-size:18px;line-height:1.3}
+.tile small{color:var(--muted);font-size:14px;display:block;margin-top:4px}
+.tile .arrow{margin-left:auto;color:var(--accent);font-size:22px}
+.primary,.secondary,.audio{padding:13px 18px;border:2px solid var(--accent);border-radius:12px;min-height:48px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.35}
+.primary{color:white;background:var(--accent)}
+.secondary{background:#fff;color:var(--accent)}
+.audio{background:var(--accent2);border-color:#a6cfc1;color:#174e45;font-size:17px}
+.primary:hover{background:#0b554a}.secondary:hover,.audio:hover{background:#eff8f5}
+.audio svg{width:22px;height:22px;flex-shrink:0}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center;justify-content:space-between}
+.home-link{border:0;background:none;color:var(--accent);font-size:16px;font-weight:bold;min-height:42px;padding:5px 0}
+.progress-line{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:15px;margin-top:8px}
+progress{display:block;width:100%;height:12px;accent-color:var(--accent);border:none;margin-top:8px;border-radius:20px;overflow:hidden;background:#d5e6df}
+progress::-webkit-progress-bar{background:#d5e6df}progress::-webkit-progress-value{background:var(--accent);border-radius:20px}
+.intro{margin:15px 0 20px;background:#f2f8f5;padding:16px;border-radius:12px;border-left:5px solid var(--accent)}
+.intro p:first-child{margin:0}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.fact{border:1.5px solid var(--line);border-radius:14px;padding:15px;background:#fdfefd}
+.fact h3{margin-bottom:5px}.fact p{margin:6px 0}.fact svg{width:100%;max-height:160px;display:block;margin:10px auto}.fact .mini{font-size:16px;color:var(--muted)}
+.compare-cells{display:grid;grid-template-columns:1fr;gap:15px;margin:18px 0}
+.compare-cells .fact{padding:clamp(10px,2.4vw,20px)}
+.compare-cells .fact h3{font-size:clamp(20px,4vw,24px)}
+.compare-cells .fact svg{max-width:570px;max-height:none;width:100%;height:auto;margin:8px auto 12px}
+.compare-cells .fact .mini{font-size:16px}
+
+.tag{display:inline-block;background:var(--accent2);border-radius:7px;padding:3px 8px;color:#0c5d4e;font-weight:bold}
+.keylist{display:grid;gap:8px;margin:15px 0;padding:0;list-style-type:none}
+.keylist li{background:#f0f7f4;padding:12px 14px;border-radius:10px}
+.keylist b{color:#18554d}
+.remember{margin-top:22px;border-radius:14px;background:#fff6dd;padding:16px;border-left:5px solid #d5a12b}
+.remember strong{color:#704b08;display:block;margin-bottom:5px}
+.diagram{margin-top:16px;border:1px solid var(--line);background:#fcfefc;border-radius:16px;padding:12px}
+.diagram svg{display:block;width:100%;max-width:630px;margin:0 auto;height:auto}
+.diagram-note{font-size:15px;color:var(--muted);text-align:center;margin:0 0 12px}
+.diagram .marker{cursor:pointer;outline:none}
+.diagram .marker .dot{stroke:#fff;stroke-width:3}
+.diagram .marker text{font-family:Tahoma,Arial,sans-serif;fill:white;font-weight:bold;font-size:19px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.diagram .marker:focus .dot,.diagram .marker.active .dot{stroke:#1d413c;stroke-width:4}
+.structure-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.structure{border:1.5px solid #d4dfd8;border-radius:12px;background:white;padding:13px;text-align:left;display:flex;gap:11px;align-items:flex-start;line-height:1.4;min-height:88px}
+.structure:hover,.structure.active{border:2px solid var(--part);padding:12.5px;background:#f8fbf8}.num{height:30px;width:30px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:var(--part);color:white;font-weight:bold;font-size:16px}
+.structure b{display:block;color:var(--part);font-size:18px}
+.structure span.desc{display:block;font-size:16px;color:#28413a;margin-top:3px}
+.detail{margin:15px 0 0;border:2px solid var(--part);border-radius:12px;padding:15px;background:white;min-height:105px}
+.detail h3{color:var(--part)}
+.detail .audio{margin-top:12px}
+.quiz-intro{max-width:700px}
+.question{font-size:clamp(22px,4.7vw,29px);line-height:1.35;margin-bottom:13px}
+.choices{display:grid;gap:12px;margin-top:18px}
+.choice{background:white;border:2px solid #a9c8bf;border-radius:13px;text-align:left;padding:14px 16px;display:flex;align-items:center;gap:13px;min-height:64px;color:#183b38}
+.choice:hover:not(:disabled){background:#f1f8f5}
+.choice .letter{flex:none;width:32px;height:32px;display:grid;place-items:center;border:1px solid #bdd6ce;background:#e8f4ef;border-radius:8px;color:#165d51;font-weight:bold}
+.choice.correct{border-color:#28865a;background:#dff5e7}
+.choice.correct .letter{background:#248151;color:white;border:0}
+.choice.wrong{border-color:#d29e48;background:#fff3dc}
+.choice.wrong .letter{background:#a86a11;color:white;border:0}
+.choice:disabled{cursor:default}
+.choice .result{margin-left:auto;flex-shrink:0;font-weight:bold}
+.feedback{border-radius:13px;padding:15px 16px;margin-top:15px;background:#fff3dc;border-left:5px solid #d49b3f;color:#62430a}
+.feedback.ok{background:#e5f5e9;border-color:#28865a;color:#175b37}
+.feedback strong{display:block}
+.feedback p{margin-top:3px}
+.quiz-controls{display:flex;justify-content:flex-end;margin-top:14px}
+.quiz-controls .primary{min-width:180px}
+.score{font-size:44px;font-weight:bold;line-height:1;color:var(--accent);margin-top:22px}
+.complete{text-align:center}.complete p{margin:14px auto;max-width:580px}.complete .btn-row{justify-content:center}
+.hide{display:none!important}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:25px 0 0}
+@media(max-width:620px){
+#app{padding:12px 12px 30px}.hero{grid-template-columns:1fr 94px;gap:8px}
+.menu,.structure-list{grid-template-columns:1fr}.tile{min-height:78px;padding:13px}
+.cards2{gap:9px}.fact{padding:11px}.fact h3{font-size:17px;overflow-wrap:normal}.fact p{font-size:16px}
+.sheet{border-radius:16px}.diagram{padding:6px}.structure{min-height:0}
+.btn-row{gap:8px}.btn-row button{flex:1}
+.quiz-controls .primary{width:100%}.audio{font-size:16px;padding:12px}
+}
+@media(max-width:350px){.hero{grid-template-columns:1fr}.hero-art{display:none}.cards2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.tile,.choice,button{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+const app=document.getElementById("app");
+const speaker='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>';
+const parts=[
+{n:"Membrana cellulare",color:"#bd610d",desc:"Riveste e protegge la cellula. Regola ciò che entra e ciò che esce.",pt:[466,83],end:[430,102]},
+{n:"Citoplasma",color:"#237f73",desc:"È la sostanza gelatinosa dentro la cellula. Contiene gli organuli.",pt:[475,180],end:[430,188]},
+{n:"Nucleo",color:"#177c48",desc:"Contiene il DNA, cioè le informazioni della cellula. Il DNA forma i cromosomi.",pt:[406,169],end:[306,211]},
+{n:"Membrana nucleare",color:"#923743",desc:"Circonda, separa e protegge il nucleo.",pt:[385,109],end:[338,169]},
+{n:"Ribosomi",color:"#242629",desc:"Producono le proteine.",pt:[63,212],end:[145,214]},
+{n:"Reticolo endoplasmatico ruvido",color:"#ad4938",desc:"Ha ribosomi sulla superficie. Aiuta a produrre e trasportare le proteine.",pt:[66,128],end:[153,163]},
+{n:"Apparato di Golgi",color:"#a16800",desc:"Riceve, modifica e smista le proteine. Può inviarle fuori dalla cellula.",pt:[488,302],end:[419,279]},
+{n:"Mitocondri",color:"#246eaf",desc:"Ricavano energia dai nutrienti e producono ATP, che fornisce energia utilizzabile alla cellula.",pt:[420,421],end:[360,380]},
+{n:"Lisosomi",color:"#52318c",desc:"Demoliscono sostanze di rifiuto e parti cellulari da riciclare.",pt:[206,48],end:[228,114]},
+{n:"Centrioli",color:"#b12c71",desc:"Aiutano la cellula a dividersi durante la riproduzione cellulare.",pt:[211,427],end:[260,330]}
+];
+const cellCore=`<defs>
+<linearGradient id="cyto" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e5f4e3"/><stop offset="1" stop-color="#c1e6d9"/></linearGradient>
+<radialGradient id="nuc"><stop stop-color="#a1d9a1"/><stop offset="1" stop-color="#d8efd1"/></radialGradient>
+<linearGradient id="mito"><stop stop-color="#d1effc"/><stop offset="1" stop-color="#83bfeb"/></linearGradient>
+</defs>
+<!-- membrane and cytoplasm -->
+<path d="M277 50C382 42 462 97 478 200C496 306 422 405 309 419C198 434 95 381 76 286C58 200 86 110 164 72C196 57 235 47 277 50Z" fill="url(#cyto)" stroke="#ca741c" stroke-width="9"/>
+<path d="M276 60C377 51 452 103 468 201C486 301 416 397 308 410C203 424 105 376 86 284C70 205 96 118 168 81C201 65 238 57 276 60Z" fill="none" stroke="#f3bf80" stroke-width="3"/>
+<g fill="#47a79a" opacity=".27">
+<circle cx="140" cy="111" r="5"/><circle cx="400" cy="140" r="5"/><circle cx="444" cy="201" r="4"/><circle cx="115" cy="302" r="4"/><circle cx="186" cy="367" r="5"/><circle cx="295" cy="390" r="5"/><circle cx="412" cy="340" r="4"/><circle cx="375" cy="96" r="4"/><circle cx="144" cy="273" r="4"/>
+</g>
+<!-- rough endoplasmic reticulum -->
+<g fill="none" stroke="#ad4938" stroke-width="9" stroke-linecap="round">
+<path d="M188 141C159 139 143 154 151 172S191 182 187 198S137 207 143 227S175 241 188 249"/>
+<path d="M204 151C182 155 177 165 188 176C203 187 205 204 190 216S177 239 202 250"/>
+<path d="M137 151C115 168 128 186 146 192"/>
+</g>
+<g fill="#25272b"><circle cx="151" cy="154" r="5"/><circle cx="158" cy="181" r="5"/><circle cx="185" cy="156" r="5"/><circle cx="185" cy="198" r="5"/><circle cx="145" cy="213" r="5"/><circle cx="144" cy="231" r="5"/><circle cx="176" cy="243" r="5"/><circle cx="198" cy="180" r="5"/><circle cx="195" cy="217" r="5"/><circle cx="130" cy="173" r="5"/><circle cx="133" cy="132" r="4"/><circle cx="177" cy="286" r="4"/><circle cx="341" cy="104" r="4"/><circle cx="400" cy="210" r="4"/></g>
+<!-- nucleus and nuclear membrane -->
+<ellipse cx="281" cy="222" rx="77" ry="81" fill="url(#nuc)" stroke="#923743" stroke-width="8"/>
+<ellipse cx="281" cy="222" rx="67" ry="71" fill="none" stroke="#d79792" stroke-width="2"/>
+<path d="M249 178C285 151 321 184 285 194C241 207 244 230 280 218C315 208 325 234 294 248C273 258 249 241 259 264" fill="none" stroke="#177c48" stroke-width="7" stroke-linecap="round"/>
+<circle cx="304" cy="258" r="14" fill="#6dac7b" opacity=".82"/>
+<!-- lysosomes -->
+<g fill="#c6a9ec" stroke="#52318c" stroke-width="5"><circle cx="229" cy="107" r="15"/><circle cx="268" cy="91" r="12"/><circle cx="301" cy="121" r="16"/></g>
+<g fill="#7953b0"><circle cx="225" cy="103" r="3"/><circle cx="269" cy="91" r="4"/><circle cx="297" cy="117" r="4"/></g>
+<!-- Golgi -->
+<g fill="none" stroke="#c58b0a" stroke-linecap="round" stroke-width="9">
+<path d="M375 241Q402 228 429 240"/>
+<path d="M368 258Q402 245 434 256"/>
+<path d="M367 274Q400 261 434 272"/>
+<path d="M375 290Q402 279 426 287"/>
+</g><g fill="#f3d37e" stroke="#a16800" stroke-width="2"><circle cx="447" cy="249" r="6"/><circle cx="449" cy="278" r="7"/><circle cx="382" cy="309" r="6"/></g>
+<!-- centrioles, a paired set -->
+<g stroke="#b12c71" stroke-width="3" fill="#e69fc3">
+<g transform="translate(248 315) rotate(-17)"><rect x="-14" y="-7" width="38" height="16" rx="7"/><ellipse cx="-13" cy="1" rx="6" ry="8" fill="#f5d6e8"/><path d="M-1 -6v14M8 -6v14M17 -5v12" fill="none"/></g>
+<g transform="translate(280 322) rotate(72)"><rect x="-15" y="-7" width="38" height="16" rx="7"/><ellipse cx="-14" cy="1" rx="6" ry="8" fill="#f5d6e8"/><path d="M-1 -6v14M8 -6v14M17 -5v12" fill="none"/></g>
+</g>
+<!-- mitochondria -->
+<g transform="translate(172 332) rotate(22)">
+<path d="M-36 -14C-54 -1 -43 23 -18 25C10 27 47 19 50 -2C54 -22 31 -28 6 -19C-10 -12 -20 -24 -36 -14Z" fill="url(#mito)" stroke="#246eaf" stroke-width="5"/>
+<path d="M-32 -5Q-20 1 -24 14Q-9 20 -8 -2T4 -5T18 11T28 -6T40 -6" fill="none" stroke="#246eaf" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g transform="translate(354 366) rotate(-14)">
+<path d="M-36 -14C-54 -1 -43 23 -18 25C10 27 47 19 50 -2C54 -22 31 -28 6 -19C-10 -12 -20 -24 -36 -14Z" fill="url(#mito)" stroke="#246eaf" stroke-width="5"/>
+<path d="M-32 -5Q-20 1 -24 14Q-9 20 -8 -2T4 -5T18 11T28 -6T40 -6" fill="none" stroke="#246eaf" stroke-width="4" stroke-linecap="round"/>
+</g>`;
+const animalSVG=(markers=true)=>`<svg role="group" aria-label="Schema interattivo colorato di una cellula animale eucariote" viewBox="0 0 550 470" xmlns="http://www.w3.org/2000/svg">${cellCore}${markers?parts.map((p,i)=>`<g><path d="M${p.pt.join(' ')}L${p.end.join(' ')}" fill="none" stroke="${p.color}" stroke-width="2.7" stroke-linecap="round"/><circle cx="${p.end[0]}" cy="${p.end[1]}" r="4" fill="${p.color}"/></g><g class="marker" data-marker="${i}" role="button" tabindex="0" aria-label="${i+1}. ${p.n}" transform="translate(${p.pt.join(' ')})"><circle r="26" fill="#ffffff" fill-opacity="0" pointer-events="all"/><circle class="dot" r="17" fill="${p.color}" stroke="white" stroke-width="2"/><text y="1" text-anchor="middle" dominant-baseline="central" fill="white" font-size="19" font-weight="bold" font-family="Tahoma,Arial,sans-serif">${i+1}</text></g>`).join(''):''}</svg>`;
+const unicellSVG=`<svg role="img" aria-label="Un batterio formato da una sola cellula" viewBox="0 0 230 130"><path d="M51 47C68 14 114 16 153 38C191 61 188 101 153 111C129 118 95 91 72 92C43 94 36 67 51 47Z" fill="#d4eeee" stroke="#d87922" stroke-width="5"/><path d="M160 104q27 23 48 -1" fill="none" stroke="#d87922" stroke-width="4" stroke-linecap="round"/><path d="M76 52C68 41 93 38 102 53S131 65 124 48S98 79 113 83S141 66 143 84" fill="none" stroke="#177c48" stroke-width="5" stroke-linecap="round"/><g fill="#242629"><circle cx="72" cy="73" r="3"/><circle cx="107" cy="36" r="3"/><circle cx="144" cy="66" r="3"/><circle cx="149" cy="91" r="3"/><circle cx="117" cy="97" r="3"/></g></svg>`;
+const multiSVG=`<svg role="img" aria-label="Una pianta e un insieme di molte cellule" viewBox="0 0 230 130"><path d="M51 105V32" stroke="#277941" stroke-width="5"/><path d="M52 69Q18 32 19 69Q24 91 52 69Z" fill="#7cc388" stroke="#277941" stroke-width="2"/><path d="M52 48Q94 16 91 48Q85 69 52 48Z" fill="#59a96f" stroke="#277941" stroke-width="2"/><path d="M52 90Q90 57 88 86Q82 109 52 90Z" fill="#7cc388" stroke="#277941" stroke-width="2"/><path d="M31 105h42l-7 19H38Z" fill="#c98754"/><path d="M101 69h20" stroke="#648c81" stroke-width="2" stroke-dasharray="4 4"/><g fill="#d8edce" stroke="#438d5d" stroke-width="2">${Array.from({length:9},(_,i)=>`<rect x="${126+i%3*29}" y="${18+Math.floor(i/3)*31}" width="27" height="29" rx="6"/><circle cx="${139.5+i%3*29}" cy="${32.5+Math.floor(i/3)*31}" r="5" fill="#438d5d" stroke="none"/>`).join('')}</g></svg>`;
+const proSVG=`<svg role="img" aria-label="Cellula procariote: DNA nel citoplasma, senza nucleo" viewBox="0 0 230 150"><path d="M42 67C42 37 74 28 111 28H149C185 28 198 47 198 76S180 124 148 124H93C62 124 42 104 42 67Z" fill="#f7e1ad" stroke="#c47b20" stroke-width="6"/><path d="M194 89q13 28 27 10" fill="none" stroke="#c47b20" stroke-width="4"/><path d="M85 65q21-29 43 -3t-8 22t-19 9t39 -1" fill="none" stroke="#177c48" stroke-width="6" stroke-linecap="round"/><g fill="#222"><circle cx="72" cy="57" r="3"/><circle cx="83" cy="102" r="3"/><circle cx="157" cy="56" r="3"/><circle cx="169" cy="85" r="3"/><circle cx="151" cy="109" r="3"/></g></svg>`;
+const euSVG=`<svg role="img" aria-label="Cellula eucariote: DNA racchiuso nel nucleo" viewBox="0 0 230 150"><ellipse cx="115" cy="76" rx="83" ry="59" fill="#d5efdc" stroke="#ca741c" stroke-width="6"/><ellipse cx="115" cy="76" rx="35" ry="34" fill="#b9dda8" stroke="#923743" stroke-width="5"/><path d="M100 58q33 -13 14 8t7 23t-18 7" fill="none" stroke="#177c48" stroke-width="5" stroke-linecap="round"/><g fill="#94c6ef" stroke="#246eaf" stroke-width="2"><ellipse cx="63" cy="98" rx="15" ry="8"/><ellipse cx="161" cy="95" rx="15" ry="8"/></g><g fill="#52318c"><circle cx="70" cy="52" r="6"/><circle cx="159" cy="48" r="5"/></g></svg>`;
+const compareProSVG=`<svg role="img" aria-label="Cellula procariote: membrana plasmatica arancione, citoplasma verde acqua, DNA verde libero nel citoplasma e ribosomi neri. Non ha un nucleo." viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg">
+<rect x="8" y="46" width="172" height="115" rx="57.5" fill="#d4eeee" stroke="#d87922" stroke-width="5"/>
+<path d="M71 72C58 77 69 91 89 84S118 75 112 91S75 96 78 109S104 100 113 113S92 132 75 122" fill="none" stroke="#177c48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#242629"><circle cx="31" cy="93" r="3.7"/><circle cx="45" cy="125" r="3.7"/><circle cx="151" cy="78" r="3.7"/><circle cx="156" cy="111" r="3.7"/><circle cx="140" cy="145" r="3.7"/><circle cx="75" cy="148" r="3.7"/></g>
+<g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M148 56L190 24H204" stroke="#b86016"/>
+<path d="M111 91L190 78H204" stroke="#177c48"/>
+<path d="M160 125L190 122H204" stroke="#237f73"/>
+<path d="M140 145L190 170H204" stroke="#242629"/>
+</g>
+<g><circle cx="148" cy="56" r="3" fill="#b86016"/><circle cx="111" cy="91" r="3" fill="#177c48"/><circle cx="160" cy="125" r="3" fill="#237f73"/><circle cx="140" cy="145" r="3" fill="#242629"/></g>
+<g font-family="Tahoma,Arial,sans-serif" font-size="15" font-weight="bold">
+<text x="209" y="20" fill="#a45710">Membrana</text><text x="209" y="37" fill="#a45710">plasmatica</text>
+<text x="209" y="83" fill="#177c48">DNA</text><text x="209" y="127" fill="#237f73">Citoplasma</text><text x="209" y="175" fill="#242629">Ribosomi</text>
+</g></svg>`;
+const compareEuSVG=`<svg role="img" aria-label="Cellula eucariote: membrana plasmatica arancione, citoplasma verde acqua, DNA verde nel nucleo con membrana nucleare bordeaux e ribosomi neri." viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="92" cy="100" rx="84" ry="78" fill="#d4eeee" stroke="#d87922" stroke-width="5"/>
+<circle cx="90" cy="100" r="42" fill="#e1f4dd" stroke="#923743" stroke-width="4.5"/>
+<path d="M71 72C58 77 69 91 89 84S118 75 112 91S75 96 78 109S104 100 113 113S92 132 75 122" fill="none" stroke="#177c48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#242629"><circle cx="38" cy="65" r="3.7"/><circle cx="36" cy="127" r="3.7"/><circle cx="141" cy="68" r="3.7"/><circle cx="151" cy="109" r="3.7"/><circle cx="137" cy="151" r="3.7"/><circle cx="77" cy="161" r="3.7"/></g>
+<g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M143 39L190 24H204" stroke="#b86016"/>
+<path d="M111 91L190 61H204" stroke="#177c48"/>
+<path d="M120 100L190 100H204" stroke="#923743"/>
+<path d="M154 129L190 140H204" stroke="#237f73"/>
+<path d="M137 151L190 175H204" stroke="#242629"/>
+</g>
+<g><circle cx="143" cy="39" r="3" fill="#b86016"/><circle cx="111" cy="91" r="3" fill="#177c48"/><circle cx="120" cy="100" r="3" fill="#923743"/><circle cx="154" cy="129" r="3" fill="#237f73"/><circle cx="137" cy="151" r="3" fill="#242629"/></g>
+<g font-family="Tahoma,Arial,sans-serif" font-size="15" font-weight="bold">
+<text x="209" y="20" fill="#a45710">Membrana</text><text x="209" y="37" fill="#a45710">plasmatica</text>
+<text x="209" y="66" fill="#177c48">DNA</text><text x="209" y="105" fill="#923743">Nucleo</text>
+<text x="209" y="145" fill="#237f73">Citoplasma</text><text x="209" y="180" fill="#242629">Ribosomi</text>
+</g></svg>`;
+
+const setAudio=(text)=>{window.currentSpeech=text;};
+let selectedPart=0;
+function speak(text){
+  if(!('speechSynthesis' in window)){alert('La lettura vocale non è disponibile in questo browser.');return;}
+  speechSynthesis.cancel();
+  const voice=new SpeechSynthesisUtterance(text);voice.lang='it-IT';voice.rate=.83;
+  const italian=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('it'));if(italian)voice.voice=italian;
+  voice.onerror=(e)=>{if(!['interrupted','canceled'].includes(e.error)) showAudioError()};
+  speechSynthesis.speak(voice);
+}
+function showAudioError(){const el=document.getElementById('audio-status');if(el)el.textContent='Audio non disponibile. Prova ad aprire il tutor nel browser.';}
+function audioButton(label='Ascolta',extra=''){return `<button class="audio" data-audio ${extra}>${speaker} ${label}</button>`;}
+function stopAudio(){if('speechSynthesis' in window)speechSynthesis.cancel();}
+function header(){return `<header><strong>Imparo le scienze</strong><div class="brand"><span>Edu</span>Tamara</div></header>`;}
+function render(html,focus=true){
+  stopAudio();app.innerHTML=header()+html+`<footer>EduTamara · Tutor digitale di scienze</footer><div id="audio-status" role="status" style="color:#834918;text-align:center;font-size:15px"></div>`;
+  if(focus){window.scrollTo(0,0);const h=app.querySelector('h1,h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}}
+}
+function home(){
+  state.screen='home';setAudio('Prima studia le lezioni, osserva i disegni e ascolta. Poi svolgi i tre quiz. Ripeti i quiz più volte per memorizzare.');
+  render(`<section class="sheet hero"><div><h1>La cellula</h1><p>Osserva, ascolta e impara.</p><p>Poi allenati con i quiz.</p><div style="margin-top:15px">${audioButton('Ascolta le istruzioni')}</div></div><div class="hero-art">${euSVG}</div></section>
+  <h2 class="nav-title">Studia</h2><div class="menu">${lessons.map((l,i)=>`<button class="tile" data-lesson="${i}"><span class="symbol">${i+1}</span><span><b>${l.title}</b><small>${l.subtitle}</small></span><span class="arrow" aria-hidden="true">›</span></button>`).join('')}</div>
+  <h2 class="nav-title">Allenati</h2><div class="menu">${quizTitles.map((q,i)=>`<button class="tile" data-quiz="${i}"><span class="symbol">✓</span><span><b>${q.title}</b><small>${q.subtitle} · 15 domande</small></span><span class="arrow" aria-hidden="true">›</span></button>`).join('')}</div>`,false);
+}
+const lessons=[
+{title:"La cellula e gli esseri viventi",subtitle:"Unicellulari e pluricellulari",
+speech:"Tutti gli esseri viventi sono formati da cellule. La cellula è la più piccola unità vivente. Nasce, cresce, ricava energia dalle sostanze nutritive, reagisce agli stimoli e può riprodursi. Uno stimolo è un cambiamento nell’ambiente che provoca una risposta. La luce, il caldo e il freddo sono stimoli. Per esempio, una pianta cresce verso la luce. Un organismo unicellulare è formato da una sola cellula. Per esempio, un batterio o un lievito. Un organismo pluricellulare è formato da più cellule. Per esempio, una pianta o un animale.",
+html:`<div class="intro"><p>Tutti gli esseri viventi sono formati da <strong>cellule</strong>.</p><p>La cellula è la più piccola unità vivente.</p></div>
+<ul class="keylist"><li>La cellula <strong>nasce e cresce</strong>.</li><li>Ricava <strong>energia</strong> dalle sostanze nutritive.</li><li>Reagisce agli <strong>stimoli</strong> e può <strong>riprodursi</strong>.</li></ul>
+<div class="intro"><h3>Che cos’è uno stimolo?</h3><p>Uno <strong>stimolo</strong> è un cambiamento nell’ambiente che provoca una risposta.</p><p>La <strong>luce, il caldo e il freddo</strong> sono stimoli.</p><p><strong>Esempio:</strong> una pianta cresce verso la luce.</p></div>
+<div class="compare-cells"><article class="fact"><h3>Unicellulari</h3>${unicellSVG}<p><b>UNI = una sola.</b></p><p>Hanno una sola cellula.</p><p class="mini">Esempi: batteri e lieviti.</p></article><article class="fact"><h3>Pluricellulari</h3>${multiSVG}<p><b>PLURI = più di una.</b></p><p>Hanno molte cellule.</p><p class="mini">Esempi: piante e animali.</p></article></div>
+<div class="remember"><strong>Provo a raccontare</strong>Un organismo unicellulare ha…<br>Un organismo pluricellulare ha…</div>`},
+{title:"Procariote ed eucariote",subtitle:"Le due grandi categorie di cellule",
+speech:"Esistono due tipi di cellule: procariote ed eucariote. La cellula procariote non ha un nucleo. Il DNA si trova nel citoplasma. I batteri e gli archebatteri hanno cellule procariote. La cellula eucariote ha un nucleo che contiene il DNA e organuli specializzati. Funghi, piante, animali e protisti hanno cellule eucariote. Entrambe hanno membrana plasmatica, citoplasma, DNA e ribosomi. La differenza principale è il nucleo.",
+html:`<div class="compare-cells"><article class="fact"><h3>Cellula procariote</h3>${compareProSVG}<p><b>NON ha il nucleo.</b></p><p>Il DNA è libero nel citoplasma.</p><p class="mini">Batteri e archebatteri.</p></article><article class="fact"><h3>Cellula eucariote</h3>${compareEuSVG}<p><b>HA il nucleo.</b></p><p>Il DNA è racchiuso nel nucleo. Ha organuli specializzati.</p><p class="mini">Funghi, piante, animali e protisti.</p></article></div>
+<h3>Che cosa hanno in comune?</h3>
+<ul class="keylist"><li><b>Membrana plasmatica:</b> riveste la cellula.</li><li><b>Citoplasma:</b> è la sostanza interna.</li><li><b>DNA:</b> contiene le informazioni genetiche.</li><li><b>Ribosomi:</b> producono le proteine.</li></ul>
+<div class="remember"><strong>Ricorda la differenza</strong>PROCARIOTE = senza nucleo.<br>EUCARIOTE = con nucleo.</div>`},
+{title:"La cellula animale",subtitle:"Il disegno da osservare e ascoltare",
+speech:"Questa è una cellula animale eucariote. Ha la membrana cellulare, il citoplasma e il nucleo. La membrana nucleare circonda il nucleo. Nel nucleo c'è il DNA. I ribosomi producono le proteine. Il reticolo endoplasmatico ruvido aiuta a produrre e trasportare le proteine. L'apparato di Golgi le modifica e le smista. I mitocondri producono ATP, che fornisce energia alla cellula. I lisosomi demoliscono le sostanze di rifiuto. I centrioli aiutano la cellula a dividersi.",
+html:`<p>La cellula animale è una <strong>cellula eucariote</strong>: ha un nucleo.</p><p>Osserva i colori. Tocca un numero nel disegno per conoscere la sua funzione.</p><div class="diagram">${animalSVG()}<p class="diagram-note">Disegno schematico. I numeri indicano le parti della cellula.</p></div><div id="part-detail"></div><div class="structure-list">${parts.map((p,i)=>`<button class="structure" data-part="${i}" style="--part:${p.color}"><span class="num">${i+1}</span><span><b>${p.n}</b><span class="desc">${p.desc}</span></span></button>`).join('')}</div><div class="remember"><strong>Provo a raccontare</strong>Scelgo una parte del disegno, dico il suo nome e a che cosa serve.</div>`},
+{title:"Gli organuli e le loro funzioni",subtitle:"Memorizza a che cosa servono",
+speech:"Il nucleo contiene il DNA. I ribosomi producono le proteine. Il reticolo endoplasmatico ruvido aiuta a produrre e trasportare le proteine. L'apparato di Golgi riceve le proteine, le modifica e le smista. I mitocondri producono ATP, che fornisce energia utilizzabile alla cellula. I lisosomi demoliscono i rifiuti. I centrioli aiutano la divisione cellulare. La membrana cellulare regola gli scambi con l'esterno. La membrana nucleare circonda il nucleo. Il citoplasma contiene gli organuli.",
+html:`<div class="intro"><p>Gli <strong>organuli</strong> sono strutture della cellula che svolgono compiti diversi.</p></div>
+<div class="structure-list">${[2,4,5,6,7,8,9,0,3,1].map(i=>{let p=parts[i];return `<button class="structure" data-part="${i}" style="--part:${p.color}"><span class="num">${i+1}</span><span><b>${p.n}</b><span class="desc">${p.desc}</span></span></button>`}).join('')}</div><div id="part-detail"></div>
+<div class="remember"><strong>Ricorda</strong>Ribosomi → proteine.<br>Mitocondri → energia (ATP).<br>Lisosomi → demoliscono i rifiuti.<br>Centrioli → divisione della cellula.</div>`}
+];
+function lesson(i){
+  if(i<0||i>=lessons.length)return home();
+  state.screen='lesson';state.lesson=i;const l=lessons[i];setAudio(l.speech);
+  render(`<button class="home-link" data-home>‹ Torna all’inizio</button><div class="progress-line"><span>Lezione ${i+1} di ${lessons.length}</span></div><progress max="${lessons.length}" value="${i+1}"></progress><section class="sheet"><h1>${l.title}</h1><div style="margin-top:15px">${audioButton('Ascolta la lezione')}</div>${l.html}
+  <div class="btn-row">${i>0?'<button class="secondary" data-lesson="'+(i-1)+'">‹ Indietro</button>':''}<button class="primary" ${i<lessons.length-1?'data-lesson="'+(i+1)+'"':'data-quiz="0"'}>${i<lessons.length-1?'Lezione successiva ›':'Inizia il quiz 1 ›'}</button></div></section>`);
+  if(i===2)selectPart(0,false);
+}
+function selectPart(i,say=false){
+  selectedPart=i;let p=parts[i];const detail=document.getElementById('part-detail');if(!detail)return;
+  detail.innerHTML=`<div class="detail" style="--part:${p.color}"><h3>${i+1}. ${p.n}</h3><p>${p.desc}</p>${audioButton('Ascolta questa parte','data-part-audio')}</div>`;
+  app.querySelectorAll('[data-marker]').forEach(x=>{x.classList.toggle('active',Number(x.dataset.marker)===i);x.setAttribute('aria-pressed',String(Number(x.dataset.marker)===i))});
+  app.querySelectorAll('[data-part]').forEach(x=>{x.classList.toggle('active',Number(x.dataset.part)===i);x.setAttribute('aria-pressed',String(Number(x.dataset.part)===i))});
+  if(say)speak(p.n+'. '+p.desc);
+}
+const quizTitles=[{title:"Quiz 1 – Le cellule",subtitle:"Unicellulari, pluricellulari, procariote ed eucariote"},{title:"Quiz 2 – La cellula animale",subtitle:"Le parti della cellula e le loro funzioni"},{title:"Quiz 3 – Ripasso generale",subtitle:"Dagli esseri viventi alla cellula"}];
+// Text, three choices, correct index, constructive hint and explanation.
+const quizzes=[
+[
+["Da che cosa sono formati tutti gli esseri viventi?",["Dalle cellule","Soltanto dall’acqua","Dalla terra"],0,"La più piccola unità della vita è la cellula.","Tutti gli esseri viventi sono formati da cellule."],
+["Che cos’è una cellula?",["Un organo intero","La più piccola unità vivente","Un alimento"],1,"Pensa alla parte più piccola che possiede le caratteristiche della vita.","La cellula è la più piccola unità vivente."],
+["Quante cellule ha un organismo unicellulare?",["Molte","Due","Una sola"],2,"UNI significa una sola.","Un organismo unicellulare ha una sola cellula."],
+["Quale di questi è un organismo unicellulare?",["Un elefante","Un batterio","Una quercia"],1,"I batteri sono organismi molto piccoli, formati da una sola cellula.","Un batterio è unicellulare."],
+["Un organismo pluricellulare è formato da…",["Una sola cellula","Nessuna cellula","Molte cellule"],2,"PLURI significa più di una.","Un organismo pluricellulare ha molte cellule."],
+["Quale organismo è pluricellulare?",["Un gatto","Un batterio","Un lievito unicellulare"],0,"Un animale ha tante cellule.","Il gatto è un animale pluricellulare."],
+["Quale tipo di cellula NON ha un nucleo?",["La cellula animale","La cellula eucariote","La cellula procariote"],2,"La cellula senza nucleo è tipica dei batteri.","La cellula procariote non ha un nucleo."],
+["Quale tipo di cellula ha un nucleo?",["La procariote","La eucariote","Nessun tipo di cellula"],1,"La cellula animale è un esempio di questo tipo.","La cellula eucariote ha un nucleo."],
+["I batteri e gli archebatteri hanno cellule…",["Procariote","Animali","Eucariote"],0,"Non hanno un nucleo che racchiude il DNA.","I batteri e gli archebatteri sono procarioti."],
+["Che cos’è uno stimolo?",["Una parte della cellula","Un cambiamento nell’ambiente che provoca una risposta","Un tipo di organismo"],1,"Pensa alla luce, al caldo e al freddo.","Uno stimolo è un cambiamento nell’ambiente che provoca una risposta."],
+["Quale parte circonda sia la procariote sia la eucariote?",["Il nucleo","La membrana plasmatica","L’apparato di Golgi"],1,"È il rivestimento della cellula.","Entrambi i tipi di cellule hanno una membrana plasmatica."],
+["Che cosa troviamo sia nelle procariote sia nelle eucariote?",["DNA e ribosomi","Solo il nucleo","Solo i mitocondri"],0,"Il DNA contiene informazioni e i ribosomi producono proteine.","DNA e ribosomi sono presenti in entrambe."],
+["Come si chiama la sostanza interna della cellula?",["ATP","Membrana cellulare","Citoplasma"],2,"È la sostanza gelatinosa dentro la cellula.","Si chiama citoplasma."],
+["Dove si trova il DNA nella cellula eucariote, in particolare?",["Nella membrana cellulare","Nel nucleo","Nei lisosomi"],1,"Il nucleo racchiude le informazioni genetiche principali.","Il nucleo contiene il DNA della cellula eucariote."],
+["Qual è la differenza principale tra procariote ed eucariote?",["La presenza del nucleo","La presenza di DNA","La presenza di ribosomi"],0,"Ricorda: procariote senza nucleo, eucariote con nucleo.","La differenza principale è la presenza del nucleo."]
+],
+[
+["La cellula animale è procariote o eucariote?",["Procariote","Eucariote","Nessuna delle due"],1,"La cellula animale ha un nucleo.","La cellula animale è eucariote."],
+["Quale parte riveste e protegge la cellula?",["Il mitocondrio","Il ribosoma","La membrana cellulare"],2,"È il bordo arancione del disegno.","La membrana cellulare riveste e protegge la cellula."],
+["Che cosa contiene il citoplasma della cellula animale?",["Gli organuli","Solo acqua","Solo il DNA"],0,"È la sostanza interna in cui si trovano molte strutture.","Il citoplasma contiene gli organuli."],
+["Quale parte della cellula contiene il DNA?",["L’apparato di Golgi","Il nucleo","Il lisosoma"],1,"Nel disegno è la grande parte verde al centro.","Il nucleo contiene il DNA."],
+["Che cosa circonda e protegge il nucleo?",["Il citoplasma","Il mitocondrio","La membrana nucleare"],2,"Il nucleo ha un rivestimento proprio.","La membrana nucleare circonda il nucleo."],
+["Che cosa producono i ribosomi?",["Le proteine","I rifiuti","I flagelli"],0,"Sono i piccoli puntini scuri del disegno.","I ribosomi producono le proteine."],
+["Quale struttura ha ribosomi sulla superficie?",["I lisosomi","Il reticolo endoplasmatico ruvido","I centrioli"],1,"Si chiama ruvido proprio perché ha i ribosomi.","Il reticolo endoplasmatico ruvido ha ribosomi sulla superficie."],
+["Quale organulo modifica e smista le proteine?",["Il nucleo","Il mitocondrio","L’apparato di Golgi"],2,"Nel disegno è la struttura a sacche sovrapposte, color oro.","L’apparato di Golgi modifica e smista le proteine."],
+["Quali organuli producono ATP?",["I mitocondri","I lisosomi","I centrioli"],0,"Sono le centrali energetiche della cellula.","I mitocondri producono ATP, che fornisce energia utilizzabile alla cellula."],
+["A che cosa serve l’ATP?",["A produrre rifiuti","A fornire energia alla cellula","A formare la membrana nucleare"],1,"L’ATP serve alla cellula per svolgere le sue attività.","L’ATP fornisce energia utilizzabile alla cellula."],
+["Quali organuli demoliscono le sostanze di rifiuto?",["I ribosomi","I centrioli","I lisosomi"],2,"Nel disegno sono le piccole sfere viola.","I lisosomi demoliscono le sostanze di rifiuto e parti da riciclare."],
+["A che cosa servono i centrioli?",["Ad aiutare la cellula a dividersi","A produrre proteine","A contenere il DNA"],0,"Nel disegno sono le due piccole strutture rosa.","I centrioli aiutano la cellula a dividersi."],
+["Dove arrivano le proteine per essere modificate e smistate?",["Nel nucleo","Nell’apparato di Golgi","Nei centrioli"],1,"Pensa alla struttura che prepara e smista le proteine.","Le proteine da modificare e smistare arrivano all’apparato di Golgi."],
+["Quali si possono chiamare le centrali energetiche della cellula?",["I lisosomi","I ribosomi","I mitocondri"],2,"Producono ATP.","I mitocondri producono ATP e sono le centrali energetiche della cellula."],
+["La luce, il caldo e il freddo sono…",["Organuli","Sostanze nutritive","Stimoli"],2,"Sono cambiamenti nell’ambiente ai quali gli esseri viventi reagiscono.","La luce, il caldo e il freddo sono esempi di stimoli."]
+],
+[
+["Qual è la prima fase del ciclo vitale?",["Crescere","Nascere","Riprodursi"],1,"Prima di crescere bisogna venire al mondo.","La prima fase del ciclo vitale è la nascita."],
+["Perché gli esseri viventi si nutrono?",["Per non crescere","Per cambiare specie","Per ricavare energia"],2,"Il cibo ci aiuta a vivere e svolgere attività.","Gli esseri viventi si nutrono per ricavare energia."],
+["Come si chiamano gli organismi che producono da soli il proprio nutrimento?",["Autotrofi","Carnivori","Eterotrofi"],0,"AUTO significa da solo.","Gli autotrofi producono da soli il proprio nutrimento."],
+["Un animale prende il nutrimento dall’esterno. È…",["Autotrofo","Eterotrofo","Una pianta"],1,"ETERO significa altro.","Gli animali sono eterotrofi."],
+["Una mucca mangia vegetali. Come si chiama?",["Carnivora","Onnivora","Erbivora"],2,"La mucca si nutre di erba e altri vegetali.","La mucca è erbivora."],
+["Un leone si nutre di altri animali. È…",["Carnivoro","Erbivoro","Autotrofo"],0,"Si nutre di carne.","Il leone è carnivoro."],
+["L’orso bruno mangia sia vegetali sia alimenti di origine animale. È…",["Erbivoro","Onnivoro","Autotrofo"],1,"ONNI indica che mangia entrambi i tipi di alimenti.","L’orso bruno è onnivoro."],
+["Nella riproduzione asessuata, quante cellule sessuali devono unirsi?",["Nessuna","Due","Tre"],0,"ASESSUATA significa che non si uniscono cellule sessuali.","Nella riproduzione asessuata non si uniscono cellule sessuali."],
+["Nella riproduzione sessuata si uniscono…",["Due foglie","Una cellula sessuale maschile e una femminile","Due alimenti"],1,"Servono una cellula sessuale maschile e una femminile.","Nella riproduzione sessuata si uniscono due cellule sessuali, una maschile e una femminile."],
+["Un batterio ha una sola cellula. Come si chiama?",["Pluricellulare","Eucariote animale","Unicellulare"],2,"UNI significa una sola.","Il batterio è unicellulare."],
+["Una pianta ha molte cellule. È…",["Pluricellulare","Unicellulare","Priva di cellule"],0,"PLURI significa più di una.","Una pianta è pluricellulare."],
+["Quale cellula non ha un nucleo?",["La eucariote","La procariote","La cellula animale"],1,"I batteri hanno questo tipo di cellula.","La cellula procariote non ha un nucleo."],
+["Quale parte della cellula eucariote contiene il DNA?",["I lisosomi","I centrioli","Il nucleo"],2,"È la grande struttura verde nel disegno animale.","Il nucleo contiene il DNA."],
+["Una pianta cresce verso la luce. Qual è lo stimolo?",["La luce","La crescita della pianta","Il DNA"],0,"Pensa a che cosa provoca la risposta della pianta.","La luce è lo stimolo. Crescere verso la luce è la risposta della pianta."],
+["Quali organuli producono ATP, che fornisce energia alla cellula?",["I lisosomi","I centrioli","I mitocondri"],2,"Sono le centrali energetiche della cellula.","I mitocondri producono ATP."]
+]
+];
+let state={screen:'home',lesson:0,quiz:0,index:0,wrong:[],solved:false,score:0,attempted:false,order:[]};
+function quizIntro(i){
+ state.screen='intro';state.quiz=i;setAudio('Ascolta la domanda. Leggi le tre risposte. Pensa e scegli una risposta. Se sbagli, leggi il suggerimento e riprova. Ripeti i quiz più volte per memorizzare.');
+ render(`<button class="home-link" data-home>‹ Torna all’inizio</button><section class="sheet quiz-intro"><h1>${quizTitles[i].title}</h1><p>${quizTitles[i].subtitle}.</p><div class="intro"><p>15 domande.</p><p>Ascolta la domanda.</p><p>Leggi le tre risposte e scegli quella giusta.</p><p>Ripeti i quiz più volte per memorizzare.</p></div>${audioButton('Ascolta le istruzioni')}<div class="btn-row"><button class="primary" data-start="${i}">Inizia il quiz ›</button></div></section>`);
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(i){state.quiz=i;state.index=0;state.score=0;state.order=shuffle(quizzes[i].map((_,k)=>k));resetQ();drawQuestion(true)}
+function resetQ(){state.wrong=[];state.solved=false;state.attempted=false;state.optionOrder=shuffle([0,1,2]);}
+function currentQ(){return quizzes[state.quiz][state.order[state.index]]}
+function drawQuestion(focus=false){
+ state.screen='quiz';const q=currentQ();setAudio(q[0]);const n=state.index+1;
+ const html=`<button class="home-link" data-home>‹ Torna all’inizio</button><div class="progress-line"><span>${quizTitles[state.quiz].title}</span><strong>${n} di 15</strong></div><progress max="15" value="${n}"></progress><section class="sheet"><h1 class="question">${q[0]}</h1>${audioButton('Ascolta la domanda')}
+ <div class="choices" aria-label="Scegli una risposta">${state.optionOrder.map((i,k)=>{let right=state.solved&&i===q[2],wrong=state.wrong.includes(i);return `<button class="choice ${right?'correct':wrong?'wrong':''}" data-choice="${i}" ${state.solved||wrong?'disabled':''}><span class="letter">${'ABC'[k]}</span><span>${q[1][i]}</span>${right?'<span class="result" aria-label="corretta">✓</span>':wrong?'<span class="result" aria-label="da riprovare">×</span>':''}</button>`}).join('')}</div>
+ <div role="status" aria-live="polite">${state.solved?`<div class="feedback ok"><strong>Esatto!</strong><p>${q[4]}</p></div>`:state.wrong.length?`<div class="feedback"><strong>Riprova.</strong><p>${q[3]}</p></div>`:''}</div>${state.solved?`<div class="quiz-controls"><button class="primary" data-next>${n===15?'Vedi il risultato':'Prossima domanda ›'}</button></div>`:''}</section>`;
+ if(focus)render(html);else {app.innerHTML=header()+html+`<footer>EduTamara · Tutor digitale di scienze</footer><div id="audio-status" role="status" style="color:#834918;text-align:center;font-size:15px"></div>`;}
+}
+function choose(i){
+ if(state.screen!=='quiz'||state.solved||state.wrong.includes(i))return;
+ let q=currentQ();if(i===q[2]){if(!state.attempted)state.score++;state.solved=true;}else{state.wrong.push(i);state.attempted=true;}
+ drawQuestion(false);
+ const target=state.solved?app.querySelector('[data-next]'):app.querySelector('.choice:not(:disabled)');
+ if(target)target.focus({preventScroll:true});
+}
+function nextQ(){if(!state.solved)return;state.index++;if(state.index>=15)return finish();resetQ();drawQuestion(true);}
+function finish(){
+ state.screen='complete';let i=state.quiz, score=state.score;
+ render(`<section class="sheet complete"><h1>Quiz completato!</h1><div class="score">${score} / 15</div><p>Risposte corrette al primo tentativo.</p><p>Hai completato tutte le 15 domande!</p><div class="intro"><p>Ripeti il quiz per memorizzare meglio.</p></div><div class="btn-row"><button class="secondary" data-start="${i}">Ripeti il quiz</button>${i<2?'<button class="primary" data-quiz="'+(i+1)+'">Quiz successivo ›</button>':''}<button class="secondary" data-home>Torna all’inizio</button></div></section>`);
+}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-marker]');if(!b||b.disabled)return;
+ if(b.hasAttribute('data-home'))home();
+ else if(b.hasAttribute('data-lesson'))lesson(Number(b.dataset.lesson));
+ else if(b.hasAttribute('data-quiz'))quizIntro(Number(b.dataset.quiz));
+ else if(b.hasAttribute('data-start'))startQuiz(Number(b.dataset.start));
+ else if(b.hasAttribute('data-choice'))choose(Number(b.dataset.choice));
+ else if(b.hasAttribute('data-next'))nextQ();
+ else if(b.hasAttribute('data-marker'))selectPart(Number(b.dataset.marker),false);
+ else if(b.hasAttribute('data-part'))selectPart(Number(b.dataset.part),true);
+ else if(b.hasAttribute('data-part-audio'))speak(parts[selectedPart].n+'. '+parts[selectedPart].desc);
+ else if(b.hasAttribute('data-audio'))speak(window.currentSpeech);
+});
+app.addEventListener('keydown',e=>{const m=e.target.closest('[data-marker]');if(m&&['Enter',' '].includes(e.key)){e.preventDefault();selectPart(Number(m.dataset.marker),false);}});
+home();
+</script>
+</body>
+</html>
