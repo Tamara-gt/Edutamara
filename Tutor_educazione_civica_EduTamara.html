@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#23665e">
+<title>Le insidie del web – Educazione civica</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183b38;--muted:#456560;--green:#23665e;--line:#c8dfd9;--pale:#f1f7f5;--bg:#edf4f2;--white:#fff;--correct:#e0f3e5;--retry:#fff4db}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Tahoma,Arial,sans-serif}
+main{width:min(100% - 24px,650px);margin:18px auto;padding:24px;background:white;border-radius:20px;box-shadow:0 6px 24px #163c3410}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,6vw,32px);line-height:1.16;letter-spacing:-.6px}h2{font-size:24px;line-height:1.24}h3{font-size:19px;line-height:1.32}
+small,.small{font-size:14px;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:4px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.kicker{font-size:13px;font-weight:bold;letter-spacing:.65px;color:var(--green);text-transform:uppercase}
+section{display:flex;flex-direction:column;gap:16px}
+button{font:inherit;line-height:1.3;cursor:pointer;width:100%;min-height:51px;padding:13px 15px;border:2px solid #347d76;border-radius:12px;background:white;color:var(--ink);text-align:left;overflow-wrap:break-word;touch-action:manipulation}
+button:hover:not(:disabled){background:#e8f4f0}button:focus-visible{outline:3px solid #f0a94e;outline-offset:3px}
+button.primary{background:var(--green);border-color:var(--green);color:white;text-align:center;font-weight:bold}
+button.primary:hover:not(:disabled){background:#164f48}button:disabled{cursor:default}
+button.primary:disabled{background:#dbe7e3;border-color:#dbe7e3;color:#526960}
+button.secondary{border:1.5px solid var(--line);text-align:center;background:#fff;font-size:16px;min-height:47px}
+button.audio{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:bold;color:var(--green);background:#f7fbfa}
+button.audio:hover{background:#d9ece7}
+button.choice{display:flex;align-items:center;gap:12px;min-height:62px;padding:14px;border:2px solid #a7c7bf}
+button.choice .letter{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#edf4f2;color:#234d47;font-size:15px;font-weight:bold}
+button.choice.selected{border-color:var(--green);background:#e3f2ed;box-shadow:0 0 0 1px var(--green)}
+button.choice.selected .letter{background:var(--green);color:white}
+button.choice.correct{border-color:#2d7545;background:var(--correct)}
+button.choice.correct .letter{background:#2d7545;color:#fff}
+button.choice.incorrect{border-color:#c09442;background:var(--retry)}
+button.choice:disabled{opacity:1;color:var(--ink)}
+button.choice:disabled:not(.correct):not(.incorrect){border-color:#dce7e4;background:#fafcfb}
+button.choice .answer-text{flex:1}
+button.choice .mark{font-weight:bold;font-size:22px;flex:none}
+.card{border:1.5px solid var(--line);border-radius:15px;padding:17px;background:#fff}
+.card h3{margin:0 0 7px}.card p{margin:0 0 12px}.card button{margin-top:0}
+.quiz-menu{display:flex;flex-direction:column;gap:11px}
+.menu-item{display:flex;gap:12px;align-items:center;text-align:left;background:white;border:1.5px solid var(--line);min-height:92px}
+.num{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#e4f1ed;color:var(--green);font-weight:bold;font-size:23px}
+.menu-item strong{display:block;font-size:18px}.menu-item small{display:block;font-size:14px;margin-top:3px}.chevron{margin-left:auto;font-size:25px;color:var(--green);flex:none}
+.hero{background:var(--pale);border:1px solid #dceae6;border-radius:15px;padding:21px 17px}
+.hero .picture{font-size:40px;line-height:1.15;margin-bottom:12px;letter-spacing:5px}
+.hero p{margin:8px 0 13px}.hero h2{margin-bottom:5px}
+.progress-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:var(--muted);font-size:15px;font-weight:bold}
+progress{width:100%;height:13px;accent-color:var(--green);border:none;border-radius:8px;background:#deebe7;display:block}
+progress::-webkit-progress-bar{background:#deebe7;border-radius:8px}progress::-webkit-progress-value{background:#347d76;border-radius:8px}
+.progress-box{display:flex;flex-direction:column;gap:7px}
+.lesson-top{display:flex;gap:12px;align-items:center}
+.lesson-icon{display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:15px;background:#e7f2ef;font-size:32px}
+.keyword{font-weight:bold;color:var(--green);font-size:14px;letter-spacing:.5px}
+.body-card{background:var(--pale);border-radius:15px;padding:18px;display:flex;flex-direction:column;gap:11px}
+.body-card ul{margin:0;padding-left:23px}.body-card li+li{margin-top:5px}
+.example{padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:17px}
+.example strong{display:block;font-size:14px;letter-spacing:.25px;margin-bottom:4px;color:var(--green)}
+.remember{background:#e3f0eb;border-left:5px solid var(--green);border-radius:10px;padding:14px 16px;font-weight:bold}
+.remember small{display:block;font-weight:normal;margin-bottom:3px}
+.repeat{border-radius:13px;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px}
+.repeat .phrase{font-size:20px;font-weight:bold}
+.action-row{display:flex;gap:10px}.action-row button{flex:1}
+.tip{font-size:15px;background:#f4f7f6;color:var(--muted);padding:11px 13px;border-radius:10px}
+.question{font-size:23px;line-height:1.36;overflow-wrap:break-word}
+.choices{display:flex;flex-direction:column;gap:10px}
+.feedback{padding:16px;border-radius:13px;display:flex;flex-direction:column;gap:8px;background:#f2f7f4;border:1px solid var(--line)}
+.feedback.ok{background:var(--correct);border-color:#aad0b3}.feedback.try{background:var(--retry);border-color:#ecd8a9}
+.feedback .audio{background:white}
+.center{text-align:center}.score{font-size:48px;line-height:1;font-weight:bold;letter-spacing:-2px;color:var(--green);margin:10px 0}
+.note{font-size:14px;color:var(--muted);line-height:1.4}
+.summary-list{display:flex;flex-direction:column;gap:9px}
+.summary-item{border:1px solid var(--line);background:#f9fbfa;border-radius:12px;padding:13px;font-size:16px}
+.summary-item strong{display:block;margin-bottom:4px}
+footer{margin-top:22px;padding-top:13px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:flex-start}
+footer img{width:102px;height:auto;display:block}
+#speech-status{font-size:14px;color:var(--muted);margin:0 0 10px;display:none}
+#speech-status.active{display:block}
+@media(min-width:650px){main{margin:32px auto;padding:30px}}
+@media(max-width:390px){main{padding:17px;width:calc(100% - 16px);margin:8px auto;border-radius:16px}body{font-size:17px}h2{font-size:22px}.question{font-size:21px}.hero{padding:16px 13px}.card{padding:14px}.action-row{gap:7px}.action-row button{padding:11px 7px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main id="app">
+<header>
+<div class="kicker">Educazione civica · Geografia</div>
+<h1>Le insidie del web</h1>
+</header>
+<div id="speech-status" role="status" aria-live="polite"></div>
+<div id="screen"></div>
+<footer><img alt="EduTamara" src="data:image/png;base64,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"></footer>
+</main>
+<script>
+const lessons = [
+ {title:"La privacy", key:"PRIVACY", icon:"🔒", intro:"La privacy è il diritto di proteggere le informazioni personali.", points:["Il nome.","Il numero di telefono.","Le fotografie.","L'indirizzo di casa."], example:"Prima di dare a qualcuno il mio numero di telefono, ci penso.", remember:"La privacy protegge i miei dati.", prompt:"La privacy protegge…"},
+ {title:"I dati sensibili", key:"DATI SENSIBILI", icon:"🛡️", intro:"I dati sensibili sono informazioni molto personali e delicate.", points:["La salute.","La religione."], example:"Sapere quali malattie ha una persona significa conoscere informazioni sulla sua salute.", remember:"Salute e religione sono dati sensibili.", prompt:"Due esempi di dati sensibili sono…"},
+ {title:"Il Garante della privacy", key:"GARANTE", icon:"👤", intro:"Il Garante controlla che le regole sulla privacy vengano rispettate.", points:["Controlla il rispetto delle regole.","Protegge i nostri dati personali."], example:"Il Garante controlla che i dati vengano usati in modo corretto.", remember:"Il Garante controlla le regole.", prompt:"Il Garante controlla…"},
+ {title:"L'uso illecito dei dati", key:"ILLECITO", icon:"⚠️", intro:"L'uso dei dati è illecito quando non rispetta le regole.", points:["Raccogliere dati senza una valida ragione.","Usare i dati senza rispettare le regole."], example:"Raccogliere informazioni personali senza una valida ragione è un esempio di uso illecito.", remember:"I dati personali devono essere usati correttamente.", prompt:"Usare i dati in modo illecito significa…"},
+ {title:"Il bullismo", key:"BULLISMO", icon:"🤝", intro:"Il bullismo è quando una persona prende di mira un'altra con prepotenze ripetute.", points:["Le prepotenze si ripetono.","La vittima è in difficoltà e non riesce facilmente a difendersi.","Non è un semplice litigio."], example:"Un ragazzo viene preso in giro più volte a scuola e non riesce a difendersi.", remember:"Nella scheda studiamo il bullismo che avviene in presenza.", prompt:"Il bullismo è fatto di prepotenze…"},
+ {title:"Il cyberbullismo", key:"CYBERBULLISMO", icon:"📱", intro:"Il cyberbullismo è una forma di bullismo che avviene attraverso Internet.", points:["Creare un profilo falso per prendere in giro qualcuno.","Scrivere insulti online.","Prendere in giro un compagno online.","Condividere fotografie senza permesso."], example:"Un gruppo usa una chat per insultare ripetutamente un compagno.", remember:"Il cyberbullismo avviene su Internet e sui social.", prompt:"Il cyberbullismo avviene…"},
+ {title:"Gli spettatori", key:"SPETTATORI", icon:"👥", intro:"Gli spettatori sono le persone che assistono a un episodio di bullismo.", points:["Possono aiutare la vittima.","Possono difendere chi è in difficoltà.","Possono chiedere aiuto a un adulto."], example:"Se vedo un compagno preso in giro, non rido. Chiedo aiuto a un adulto.", remember:"Gli spettatori possono aiutare la vittima.", prompt:"Gli spettatori possono aiutare…"},
+ {title:"Il GDPR", key:"GDPR", icon:"🇪🇺", intro:"Il GDPR è il regolamento europeo che protegge i dati personali.", points:["Protegge i dati.","Fa rispettare la privacy.","Promuove la sicurezza.","Permette alle persone di controllare i propri dati."], example:"Il GDPR aiuta le persone a proteggere le proprie informazioni.", remember:"Il GDPR protegge le informazioni personali.", prompt:"Il GDPR protegge…"},
+ {title:"Come proteggo la mia privacy", key:"LE 5 REGOLE", icon:"🔑", intro:"Quando uso Internet, devo comportarmi con attenzione.", points:["Uso password sicure.","Non condivido i miei dati personali con tutti.","Non parlo con sconosciuti.","Proteggo il mio profilo social.","Non pubblico fotografie di altre persone senza permesso."], example:"Prima di pubblicare una foto di un amico, gli chiedo il permesso.", remember:"Su Internet devo proteggere me stesso e rispettare gli altri.", prompt:"Per proteggere la mia privacy posso…"}
+];
+// Ogni riga: concetto, domanda, risposta corretta, due alternative, spiegazione.
+const banks = [
+[
+["Privacy","Che cos'è la privacy?","Il diritto di proteggere i dati personali.","Il nome di un social network.","Il diritto di conoscere i dati degli altri.","La privacy è il diritto di proteggere le informazioni personali."],
+["Dati personali","Quale di queste informazioni è un dato personale?","Il numero di telefono di una persona.","Il nome di un pianeta.","Il numero dei giorni di una settimana.","Il numero di telefono è un dato personale."],
+["Dati sensibili","Quale informazione riguarda i dati sensibili?","La salute di una persona.","Il nome di una città.","L'orario della lezione.","La salute è un dato sensibile."],
+["Dati sensibili","Quali sono due esempi di dati sensibili?","Salute e religione.","Orari e giorni della settimana.","Nomi di animali e di fiori.","Salute e religione sono informazioni molto personali e delicate."],
+["Garante","Chi controlla che le regole sulla privacy vengano rispettate?","Il Garante della privacy.","Lo spettatore.","Il proprietario di un profilo qualsiasi.","Il Garante controlla il rispetto delle regole."],
+["Illecito","Che cosa significa illecito?","Che non rispetta le regole.","Che rispetta tutte le regole.","Che è molto difficile.","Un uso illecito dei dati non rispetta le regole."],
+["Bullismo","Che cos'è il bullismo?","Prepotenze ripetute contro una persona.","Un gioco tra amici.","Un semplice litigio occasionale.","Nel bullismo le prepotenze si ripetono e la vittima è in difficoltà."],
+["Bullismo","Come si trova la vittima del bullismo?","In difficoltà nel difendersi.","Sempre pronta a difendersi.","Sempre contenta.","La vittima del bullismo non riesce facilmente a difendersi."],
+["Cyberbullismo","Dove avviene il cyberbullismo?","Su Internet.","Solo in classe.","Solo in palestra.","Il cyberbullismo è una forma di bullismo che avviene su Internet."],
+["Bullismo","Nella scheda, dove avviene il bullismo in presenza?","In un luogo dove le persone sono insieme.","Soltanto in una chat.","Esclusivamente sui social network.","Nel bullismo in presenza le persone si trovano nello stesso luogo."],
+["Cyberbullismo","Quale può essere un esempio di cyberbullismo?","Prendere in giro un compagno su Internet.","Mandare un messaggio gentile a un amico.","Chiedere un compito nella chat di classe.","Prendere in giro o insultare un compagno online può essere cyberbullismo."],
+["Cyberbullismo","A che cosa può servire un profilo falso in un episodio di cyberbullismo?","A prendere in giro o danneggiare qualcuno.","A rispettare una persona.","A chiedere il permesso per una foto.","Creare un profilo falso per danneggiare qualcuno è un esempio di cyberbullismo."],
+["Spettatori","Chi sono gli spettatori del bullismo?","Le persone che assistono all'episodio.","Soltanto le vittime.","Soltanto chi commette le prepotenze.","Gli spettatori vedono o assistono a un episodio di bullismo."],
+["Spettatori","Che cosa possono fare gli spettatori?","Aiutare la vittima e chiedere aiuto a un adulto.","Ridere della vittima.","Restare indifferenti.","Gli spettatori possono aiutare chi è in difficoltà."],
+["GDPR","Che cos'è il GDPR?","Un regolamento europeo.","Una chat di gruppo.","Un tipo di password.","Il GDPR è il regolamento europeo che protegge i dati personali."],
+["GDPR","Che cosa protegge il GDPR?","I dati personali.","Gli insulti online.","I profili falsi.","Il GDPR protegge le informazioni personali e la privacy."],
+["Protezione","Quale password devo usare?","Una password sicura.","Una password scelta da uno sconosciuto.","Una password da dire a tutti.","Usare password sicure aiuta a proteggere la privacy."],
+["Protezione","Con chi devo evitare di parlare su Internet?","Con gli sconosciuti.","Con un adulto di fiducia.","Con chi mi insegna a stare al sicuro.","Una regola della scheda è non parlare con sconosciuti su Internet."],
+["Protezione","Che cosa devo fare con il mio profilo social?","Proteggerlo.","Dare a tutti la mia password.","Condividere tutti i miei dati.","Proteggere il profilo social aiuta a proteggere i dati personali."],
+["Protezione","Prima di pubblicare la foto di un'altra persona, che cosa devo fare?","Chiedere il suo permesso.","Pubblicarla subito.","Mandarla a tutti.","Le fotografie altrui non vanno pubblicate senza permesso."]
+],
+[
+["Privacy","Un sito chiede l'indirizzo di casa. Quale diritto riguarda la protezione di questa informazione?","La privacy.","Il bullismo.","Il cyberbullismo.","La privacy è il diritto di proteggere i dati personali, come l'indirizzo di casa."],
+["Dati personali","Sara vuole sapere quali informazioni deve proteggere. Quale deve proteggere?","Il suo numero di telefono.","Il nome della stagione.","Il risultato di una moltiplicazione.","Il numero di telefono è un'informazione personale."],
+["Dati sensibili","Una persona racconta di avere una malattia. Di che tipo di dati si tratta?","Dati sensibili.","Profili social.","Dati di un gioco.","Le informazioni sulla salute sono dati sensibili."],
+["Dati sensibili","Marco dice quale religione pratica. Quale parola descrive questa informazione?","Dato sensibile.","Password.","Profilo falso.","La religione è un'informazione molto personale e delicata."],
+["Garante","Qualcuno non rispetta le regole sulla privacy. Chi ha il compito di controllare queste regole?","Il Garante della privacy.","Uno spettatore di una partita.","Un compagno scelto a caso.","Il Garante controlla che le regole sulla privacy siano rispettate."],
+["Illecito","Una persona raccoglie dati personali senza una valida ragione. Come si chiama questo uso dei dati?","Illecito.","Corretto.","Sicuro.","Raccogliere dati senza una valida ragione è un esempio di uso illecito."],
+["Illecito","Una persona usa i dati degli altri senza rispettare le regole. Come si comporta?","In modo illecito.","In modo rispettoso.","In modo sicuro.","Usare i dati senza rispettare le regole significa usarli in modo illecito."],
+["Bullismo","Un ragazzo viene preso di mira ogni giorno a scuola e non riesce a difendersi. Che cos'è?","Bullismo.","Un semplice litigio.","Un gioco tra amici.","Le prepotenze ripetute contro chi è in difficoltà sono bullismo."],
+["Bullismo","Due compagni litigano una volta e poi risolvono il problema. È automaticamente bullismo?","No, un semplice litigio non basta.","Sì, ogni discussione è bullismo.","Sì, se avviene a scuola.","Il bullismo non è un semplice litigio: le prepotenze si ripetono."],
+["Cyberbullismo","Un ragazzo viene insultato più volte nella chat di classe. Come si chiama questo comportamento?","Cyberbullismo.","Protezione dei dati.","Rispetto della privacy.","Il cyberbullismo avviene tramite Internet, anche nelle chat."],
+["Cyberbullismo","Una persona crea un profilo falso per prendere in giro un compagno. Di che cosa è un esempio?","Cyberbullismo.","Protezione del profilo.","Aiuto alla vittima.","Un profilo falso usato per danneggiare una persona è un esempio di cyberbullismo."],
+["Differenza","Un gruppo prende di mira un ragazzo nel cortile; un altro lo insulta sui social. Quale episodio avviene online?","Il secondo, sui social.","Il primo, nel cortile.","Entrambi in presenza.","Il cyberbullismo avviene su Internet; il cortile è un luogo fisico."],
+["Spettatori","Giulia vede un compagno preso di mira. Lei non fa le prepotenze e non è la vittima. Che ruolo ha?","Spettatrice.","Garante della privacy.","Vittima delle prepotenze.","Chi assiste a un episodio di bullismo è uno spettatore."],
+["Spettatori","Vedi un compagno in difficoltà perché altri lo prendono in giro. Che cosa puoi fare?","Chiedere aiuto a un adulto.","Ridere insieme agli altri.","Fingere che non sia successo nulla.","Chiedere aiuto a un adulto è un modo per aiutare la vittima."],
+["GDPR","Una persona vuole che le proprie informazioni personali siano protette. Quale regolamento europeo serve a questo?","Il GDPR.","Il cyberbullismo.","Una password.","Il GDPR protegge i dati personali."],
+["GDPR","Il GDPR permette alle persone di fare che cosa con i propri dati?","Controllarli.","Diffondere quelli altrui senza permesso.","Ignorare la privacy degli altri.","Il GDPR permette alle persone di controllare i propri dati."],
+["Protezione","Uno sconosciuto online ti chiede il tuo numero di telefono. Che cosa fai?","Non gli do il mio numero.","Gli do il numero subito.","Gli mando anche il mio indirizzo.","Non bisogna condividere dati personali con tutti, soprattutto con sconosciuti."],
+["Protezione","Qualcuno ti chiede la password del tuo profilo social. Qual è la scelta sicura?","Tengo la password per me.","La scrivo in una chat pubblica.","La mando a tutti.","Una password sicura va protetta e non condivisa con tutti."],
+["Protezione","Hai una foto di un compagno e vuoi pubblicarla. Come rispetti la sua privacy?","Gli chiedo il permesso prima.","La pubblico di nascosto.","La inoltro senza chiedere.","Non si pubblicano fotografie di altre persone senza permesso."],
+["Protezione","Vuoi usare Internet in modo corretto. Qual è la scelta migliore?","Proteggo i miei dati e rispetto gli altri.","Pubblico tutti i dati che conosco.","Prendo in giro le persone online.","Su Internet devo proteggere me stesso e rispettare gli altri."]
+],
+[
+["Privacy","Completa la frase: la privacy protegge…","I miei dati personali.","I profili falsi.","Le prepotenze online.","La privacy protegge le informazioni personali."],
+["Dati personali","Quale gruppo contiene solo esempi di dati personali?","Nome, indirizzo di casa, numero di telefono.","Mesi dell'anno, stagioni, pianeti.","Montagne, fiumi, oceani.","Nome, indirizzo e numero di telefono sono esempi di dati personali."],
+["Dati sensibili","Come si chiamano le informazioni sulla salute e sulla religione?","Dati sensibili.","Dati pubblici.","Password sicure.","Salute e religione sono esempi di dati sensibili."],
+["Dati sensibili","Perché i dati sensibili vanno protetti?","Perché sono molto personali e delicati.","Perché sono sempre privi di significato.","Perché sono tutti nomi di social network.","I dati sensibili riguardano informazioni molto personali, come salute e religione."],
+["Garante","Completa la frase: il Garante controlla…","Il rispetto delle regole sulla privacy.","Soltanto se una password è lunga.","Le amicizie sui social.","Il Garante controlla che le regole sulla privacy vengano rispettate."],
+["Illecito","Quale comportamento è illecito secondo la scheda?","Usare i dati senza rispettare le regole.","Usare una password sicura.","Chiedere il permesso per pubblicare una foto.","L'uso dei dati è illecito quando non rispetta le regole."],
+["Bullismo","Quale parola è importante nella definizione di bullismo?","Ripetute.","Occasionali.","Gentili.","Il bullismo è fatto di prepotenze ripetute."],
+["Bullismo","Quale situazione descrive il bullismo?","Un ragazzo è preso di mira più volte e fatica a difendersi.","Due compagni discutono una volta e fanno pace.","Due amici scelgono insieme a che cosa giocare.","Nel bullismo le prepotenze si ripetono e la vittima è in difficoltà."],
+["Cyberbullismo","Completa la frase: il cyberbullismo avviene…","Attraverso Internet.","Soltanto nel cortile.","Solo faccia a faccia.","Il cyberbullismo avviene attraverso Internet e i social network."],
+["Differenza","Qual è la differenza tra bullismo in presenza e cyberbullismo?","Uno avviene nello stesso luogo, l'altro su Internet.","Avvengono tutti e due solo in classe.","Il cyberbullismo è sempre un gioco.","Nella scheda il bullismo in presenza è distinto dal cyberbullismo online."],
+["Cyberbullismo","Quale comportamento online può danneggiare un compagno?","Creare un profilo falso per prenderlo in giro.","Scrivergli un messaggio di aiuto.","Chiedere un'informazione sulla lezione.","Un profilo falso usato per prendere in giro qualcuno è un esempio di cyberbullismo."],
+["Cyberbullismo","Quale delle seguenti azioni può essere cyberbullismo?","Scrivere insulti a un compagno su Internet.","Usare una password sicura.","Salutare un amico in una chat.","Scrivere insulti e prendere in giro qualcuno online sono esempi di cyberbullismo."],
+["Spettatori","Completa la frase: gli spettatori del bullismo sono le persone che…","Assistono a un episodio di bullismo.","Controllano le regole europee.","Sono sempre le vittime.","Gli spettatori sono le persone che assistono a un episodio di bullismo."],
+["Spettatori","Se assisti a un atto di bullismo, quale comportamento aiuta la vittima?","Difenderla in modo sicuro e cercare un adulto.","Ridere delle prepotenze.","Incoraggiare chi la prende in giro.","Gli spettatori possono sostenere la vittima e chiedere aiuto agli adulti."],
+["GDPR","Quale frase descrive il GDPR?","È un regolamento europeo che protegge i dati.","È un profilo creato per prendere in giro.","È un litigio tra compagni.","Il GDPR è il regolamento europeo che protegge i dati personali."],
+["GDPR","Quale obiettivo ha il GDPR?","Rispettare la privacy e proteggere i dati.","Permettere a tutti di usare i dati altrui senza regole.","Rendere pubbliche tutte le password.","Il GDPR protegge i dati, la privacy e la sicurezza."],
+["Protezione","Quale scelta protegge il tuo profilo social?","Usare una password sicura e non condividerla.","Scrivere la password sul profilo.","Accettare richieste di sconosciuti senza pensarci.","Una password sicura e protetta aiuta a proteggere il profilo."],
+["Protezione","Uno sconosciuto sui social ti chiede informazioni private. Quale regola applichi?","Non parlo con sconosciuti e proteggo i miei dati.","Gli rispondo e gli mando tutti i miei dati.","Gli invio anche fotografie personali.","Proteggere i dati e non parlare con sconosciuti sono due regole della scheda."],
+["Protezione","Un compagno non ti ha dato il permesso di pubblicare la sua foto. Che cosa fai?","Non pubblico la foto.","La pubblico lo stesso.","La mando a tutto il gruppo.","Le foto altrui non devono essere pubblicate senza permesso."],
+["Protezione","Quale frase devi ricordare quando usi Internet?","Devo proteggere me stesso e rispettare gli altri.","Devo rendere pubblici tutti i miei dati.","Devo restare indifferente se qualcuno è vittima di bullismo.","Usare Internet con attenzione significa proteggere se stessi e rispettare gli altri."]
+]
+];
+const quizInfo = [
+ {name:"Riconosco",sub:"Le parole e il loro significato"},
+ {name:"Comprendo",sub:"Uso ciò che so nelle situazioni quotidiane"},
+ {name:"Mi preparo alla verifica",sub:"Ripasso tutti gli argomenti"}
+];
+
+const screen = document.getElementById("screen");
+const status = document.getElementById("speech-status");
+const STORE = "eduTamara.webTutor.v1";
+let page="home", lessonIndex=0, quizIndex=0, selected=null, review=false, runs={};
+try { const data=JSON.parse(localStorage.getItem(STORE)||"{}"); if(data && typeof data==="object") runs=data; } catch {}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(runs));}catch{}}
+function validRun(r){return r&&Number.isInteger(r.pos)&&r.pos>=0&&r.pos<=20&&Array.isArray(r.orders)&&r.orders.length===20&&Array.isArray(r.answers)&&r.answers.length===20;}
+function getRun(i=quizIndex){return validRun(runs[i])?runs[i]:null;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function newRun(){
+ const places=shuffle(Array.from({length:20},(_,i)=>i%3));
+ const orders=places.map(p=>{const a=shuffle([1,2]);a.splice(p,0,0);return a});
+ const r={pos:0,orders,answers:Array(20).fill(null),paused:false,done:false};
+ runs[quizIndex]=r;save();return r;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function btn(action,label,cls="secondary",extra=""){return '<button type="button" class="'+cls+'" data-action="'+action+'" '+extra+'>'+label+'</button>';}
+function audio(action,label){return btn(action,"🔊 "+label,"audio");}
+function stopSpeech(){if("speechSynthesis" in window)window.speechSynthesis.cancel();status.className="";status.textContent="";}
+function pronounce(t){return t.replace(/GDPR/g,"G D P R").replace(/\bweb\b/gi,"web");}
+function speak(t){
+ stopSpeech();
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){
+  status.textContent="La lettura vocale non è disponibile. Puoi leggere il testo sullo schermo.";status.className="active";return;
+ }
+ const u=new SpeechSynthesisUtterance(pronounce(t));u.lang="it-IT";u.rate=.85;
+ const voices=window.speechSynthesis.getVoices();
+ const voice=voices.find(v=>v.lang.toLowerCase()==="it-it"&&v.localService)||voices.find(v=>v.lang.toLowerCase().startsWith("it"));
+ if(voice)u.voice=voice;
+ status.textContent="Lettura in corso… Tocca nuovamente il pulsante per riascoltare.";status.className="active";
+ u.onend=()=>{status.className="";status.textContent="";};
+ u.onerror=e=>{if(e.error==="canceled"||e.error==="interrupted")return;status.className="active";status.textContent="Audio non disponibile. Controlla il volume o prova da un altro browser.";};
+ window.speechSynthesis.speak(u);
+}
+function move(to){stopSpeech();page=to;selected=null;review=false;render();window.scrollTo(0,0);}
+function progress(label,num,max){return '<div class="progress-box"><div class="progress-line"><span>'+esc(label)+'</span><span>'+num+' / '+max+'</span></div><progress aria-label="'+esc(label)+'" max="'+max+'" value="'+num+'"></progress></div>';}
+function lessonSpeech(l){return l.title+". "+l.intro+" "+l.points.join(" ")+" Esempio. "+l.example+" Ricorda. "+l.remember;}
+function home(){
+ return '<section><div class="hero"><div class="picture" aria-hidden="true">🔒 📱 🤝</div><h2>Ripassa, ascolta e rispondi</h2><p>Privacy, bullismo e cyberbullismo. Scegli le lezioni oppure allenati con i quiz.</p>'+btn("lesson-start","INIZIA IL RIPASSO ▶","primary")+'</div><div class="card"><h3>Allenati con i quiz</h3><p class="small">20 domande per quiz. Nessun limite di tempo.</p><div class="quiz-menu">'+quizInfo.map((q,i)=>{
+ const r=getRun(i);let stateText=r?(r.done?' · Completato: '+r.answers.filter(a=>a===0).length+'/20':r.answers.some(a=>a!==null)?' · Riprendi da '+(r.pos+1)+'/20':''):'';
+ return '<button class="menu-item" data-action="quiz-open" data-quiz="'+i+'"><span class="num">'+(i+1)+'</span><span><strong>Quiz '+(i+1)+' · '+esc(q.name)+'</strong><small>'+esc(q.sub)+' · 20 domande'+esc(stateText)+'</small></span><span class="chevron" aria-hidden="true">›</span></button>';
+ }).join("")+'</div></div><p class="note">Puoi rifare i quiz tutte le volte che vuoi. Se sei stanco, fai una pausa.</p></section>';
+}
+function lesson(){
+ const l=lessons[lessonIndex];return '<section>'+progress("Ripasso",lessonIndex+1,lessons.length)+'<div class="lesson-top"><span class="lesson-icon" aria-hidden="true">'+l.icon+'</span><div><div class="keyword">'+esc(l.key)+'</div><h2>'+esc(l.title)+'</h2></div></div>'+audio("listen-lesson","ASCOLTA LA SPIEGAZIONE")+'<div class="body-card"><p><strong>'+esc(l.intro)+'</strong></p><ul>'+l.points.map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul></div><div class="example"><strong>ESEMPIO</strong>'+esc(l.example)+'</div><div class="remember"><small>RICORDA</small>'+esc(l.remember)+'</div><div class="repeat"><h3>Ora prova a raccontare</h3><p>Completa la frase ad alta voce.</p><p class="phrase">'+esc(l.prompt)+'</p>'+audio("listen-repeat","ASCOLTA LA FRASE")+'</div>'+btn("lesson-next",lessonIndex===lessons.length-1?"HO RIPASSATO · VAI AI QUIZ →":"HO RIPETUTO · PROSEGUI →","primary")+'<div class="action-row">'+(lessonIndex>0?btn("lesson-prev","← Indietro"):"")+btn("home","Torna all'inizio")+'</div></section>';
+}
+function intro(){
+ const info=quizInfo[quizIndex];
+ return '<section><div class="keyword">QUIZ '+(quizIndex+1)+' · 20 DOMANDE</div><h2>'+esc(info.name)+'</h2><p>Hai già iniziato questo quiz.</p>'+btn("resume","RIPRENDI IL QUIZ ▶","primary")+btn("new-quiz","Ricomincia da capo")+btn("home","Torna all’inizio")+'</section>';
+}
+function openQuiz(i){
+ quizIndex=i;
+ const run=getRun();
+ if(!run){newRun();move("question");}
+ else if(run.done){move("result");}
+ else if(run.answers.some(a=>a!==null)){move("intro");}
+ else {move("question");}
+}
+function question(){
+ const run=getRun(); if(!run||run.pos>=20)return result();
+ const n=run.pos,d=banks[quizIndex][n], order=run.orders[n], chosen=run.answers[n],answered=chosen!==null;
+ const options=order.map((idx,j)=>{
+  let stateClass=answered?(idx===0?" correct":idx===chosen?" incorrect":""):(idx===selected?" selected":"");
+  let mark=answered&&idx===0?'<span class="mark" aria-label="Risposta corretta">✓</span>':answered&&idx===chosen&&idx!==0?'<span class="mark" aria-label="Risposta scelta">–</span>':"";
+  return '<button type="button" class="choice'+stateClass+'" data-action="choose" data-option="'+idx+'" aria-pressed="'+(answered?chosen===idx:selected===idx)+'" '+(answered?"disabled":"")+'><span class="letter">'+String.fromCharCode(65+j)+'</span><span class="answer-text">'+esc(d[2+idx])+'</span>'+mark+'</button>';
+ }).join("");
+ return '<section>'+progress("Quiz "+(quizIndex+1)+" · Domanda",n+1,20)+'<h2 class="question">'+esc(d[1])+'</h2>'+audio("listen-question","ASCOLTA LA DOMANDA")+'<p class="small">'+(answered?"Controlla la spiegazione.":"Ascolta la domanda. Leggi le risposte e scegli.")+'</p><div class="choices">'+options+'</div>'+
+ (answered?'<div class="feedback '+(chosen===0?"ok":"try")+'" role="status"><h3>'+(chosen===0?"Esatto! ✓":"Non ancora. Impariamo insieme.")+'</h3>'+(chosen!==0?'<p><strong>Risposta corretta:</strong> '+esc(d[2])+'</p>':"")+'<p>'+esc(d[5])+'</p>'+audio("listen-feedback","ASCOLTA LA SPIEGAZIONE")+'</div>'+btn("advance",n===19?"VEDI IL RISULTATO →":n===9?"VAI ALLA PAUSA →":"PROSSIMA DOMANDA →","primary"):btn("confirm","CONFERMA LA RISPOSTA","primary",selected===null?"disabled":""))+btn("home","Torna all'inizio · salva il quiz")+'</section>';
+}
+function pause(){
+ return '<section>'+progress("Quiz "+(quizIndex+1)+" · Completate",10,20)+'<div class="hero center"><div class="picture" aria-hidden="true">🌿</div><h2>Sei a metà del quiz!</h2><p>Hai risposto a 10 domande. Fai una pausa se ne hai bisogno.</p></div>'+btn("continue","CONTINUA CON LE ALTRE 10 →","primary")+btn("home","Faccio una pausa · riprendo dopo")+'</section>';
+}
+function result(){
+ const r=getRun();if(!r)return home();
+ const count=r.answers.filter(a=>a===0).length;
+ const errors=banks[quizIndex].map((d,i)=>({d,i})).filter(({i})=>r.answers[i]!==0);
+ return '<section><div class="keyword">QUIZ '+(quizIndex+1)+' COMPLETATO</div><div class="hero center"><h2>Hai finito il quiz!</h2><div class="score">'+count+' / 20</div><p>Risposte corrette al primo tentativo.</p><p>'+(count===20?"Ottimo lavoro! Hai risposto bene a tutte le domande.":"Ogni risposta è un’occasione per imparare. Rileggi o ascolta quelle da ripassare.")+'</p></div>'+audio("listen-result","ASCOLTA IL RISULTATO")+
+ (errors.length?btn("toggle-review",review?"NASCONDI IL RIPASSO":"RIPASSA LE RISPOSTE DA MIGLIORARE","secondary"):"")+
+ (review?'<div class="summary-list">'+errors.map(({d,i})=>'<div class="summary-item"><strong>'+esc(d[1])+'</strong><p>'+esc(d[5])+'</p>'+btn("listen-error","🔊 Ascolta","secondary",'data-error="'+i+'"')+'</div>').join("")+'</div>':"")+
+ btn("retry-intro","RIFAI QUESTO QUIZ","primary")+(quizIndex<2?btn("next-quiz","Vai al quiz "+(quizIndex+2)+" →"):"")+btn("home","Torna all'inizio")+'</section>';
+}
+function render(){
+ let html="";
+ if(page==="home")html=home();
+ else if(page==="lesson")html=lesson();
+ else if(page==="intro")html=intro();
+ else if(page==="question")html=question();
+ else if(page==="pause")html=pause();
+ else if(page==="result")html=result();
+ screen.innerHTML=html;
+}
+screen.addEventListener("click", e=>{
+ const b=e.target.closest("button[data-action]");if(!b||b.disabled)return;
+ const action=b.dataset.action, run=getRun();
+ switch(action){
+  case "home":move("home");break;
+  case "lesson-start":lessonIndex=0;move("lesson");break;
+  case "lesson-prev":lessonIndex--;move("lesson");break;
+  case "lesson-next":if(lessonIndex<lessons.length-1){lessonIndex++;move("lesson");}else{move("home");screen.querySelector(".quiz-menu")?.scrollIntoView({block:"start"});}break;
+  case "listen-lesson":speak(lessonSpeech(lessons[lessonIndex]));break;
+  case "listen-repeat":speak("Ora prova a raccontare. "+lessons[lessonIndex].prompt);break;
+  case "quiz-open":openQuiz(Number(b.dataset.quiz));break;
+  case "new-quiz":if(run&&!run.done&&run.answers.some(a=>a!==null)&&!confirm("Vuoi ricominciare il quiz da zero?"))break;newRun();move("question");break;
+  case "resume":if(run)move(run.done?"result":run.paused?"pause":"question");break;
+  case "choose":stopSpeech();selected=Number(b.dataset.option);render();screen.querySelector('[data-option="'+selected+'"]')?.focus({preventScroll:true});break;
+  case "listen-question":if(run){const d=banks[quizIndex][run.pos];speak(d[1]);}break;
+  case "confirm":if(run&&selected!==null&&run.answers[run.pos]===null){stopSpeech();run.answers[run.pos]=selected;save();render();const f=screen.querySelector(".feedback");f?.scrollIntoView({block:"nearest"});}break;
+  case "listen-feedback":if(run){const d=banks[quizIndex][run.pos];speak((run.answers[run.pos]===0?"Esatto! ":"Non ancora. La risposta corretta è: "+d[2]+" ")+d[5]);}break;
+  case "advance":if(run&&run.answers[run.pos]!==null){run.pos++;if(run.pos===20){run.done=true;save();move("result");}else if(run.pos===10){run.paused=true;save();move("pause");}else{save();move("question");}}break;
+  case "continue":if(run){run.paused=false;save();move("question");}break;
+  case "result":move("result");break;
+  case "listen-result":if(run)speak("Hai completato il quiz. Hai risposto correttamente a "+run.answers.filter(a=>a===0).length+" domande su venti. Puoi ripassare e riprovare.");break;
+  case "toggle-review":review=!review;render();break;
+  case "listen-error":{let d=banks[quizIndex][Number(b.dataset.error)];speak(d[1]+" "+d[5]);break;}
+  case "retry-intro":newRun();move("question");break;
+  case "next-quiz":openQuiz(quizIndex+1);break;
+ }
+});
+render();
+</script>
+</body>
+</html>
